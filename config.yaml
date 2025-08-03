@@ -1,0 +1,83 @@
+# Intrusion Detection System Configuration
+
+# Network monitoring settings
+network:
+  interface: "any"  # Monitor all interfaces
+  packet_count: 100  # Number of packets to capture per session
+  timeout: 30  # Timeout in seconds
+
+# File monitoring settings
+file_monitoring:
+  watch_directories:
+    - "/var/log"
+    - "/etc"
+    - "./logs"
+  file_extensions:
+    - ".log"
+    - ".txt"
+    - ".conf"
+    - ".yaml"
+    - ".yml"
+
+# Process monitoring settings
+process_monitoring:
+  check_interval: 5  # Check every 5 seconds
+  suspicious_processes:
+    - "nmap"
+    - "netcat"
+    - "nc"
+    - "telnet"
+    - "ftp"
+
+# Detection rules
+detection_rules:
+  # Network-based rules
+  network:
+    suspicious_ports:
+      - 22   # SSH brute force attempts
+      - 23   # Telnet
+      - 3389 # RDP
+      - 445  # SMB
+    max_connections_per_minute: 50
+    suspicious_ips:
+      - "192.168.1.100"
+      - "10.0.0.50"
+    
+  # File-based rules
+  file:
+    suspicious_patterns:
+      - "password"
+      - "admin"
+      - "root"
+      - "sudo"
+      - "su "
+    max_file_size_mb: 100
+    
+  # Process-based rules
+  process:
+    max_cpu_percent: 80
+    max_memory_percent: 70
+    suspicious_commands:
+      - "rm -rf"
+      - "dd if="
+      - "nc -l"
+      - "nmap"
+
+# Alerting settings
+alerts:
+  log_file: "./logs/ids_alerts.log"
+  console_output: true
+  email_notifications: false
+  alert_levels:
+    - "LOW"
+    - "MEDIUM"
+    - "HIGH"
+    - "CRITICAL"
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  file: "./logs/ids.log"
+  max_file_size_mb: 10
+  backup_count: 5 
